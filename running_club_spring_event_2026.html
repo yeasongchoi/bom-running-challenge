@@ -1,0 +1,282 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@400;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .page {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #fdf0f5 0%, #fce8f0 30%, #f8dde9 60%, #fde8f2 100%);
+    padding: 2.5rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+
+  .petal {
+    position: absolute;
+    border-radius: 50% 0 50% 0;
+    opacity: 0.18;
+    animation: drift linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes drift {
+    0% { transform: translateY(-60px) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.18; }
+    90% { opacity: 0.12; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  .inner {
+    max-width: 640px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero { text-align: center; margin-bottom: 2.5rem; }
+
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 0.5px solid rgba(220, 120, 160, 0.3);
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #b5527a;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: #8a2a50;
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+
+  .hero-desc {
+    font-size: 13.5px;
+    color: #b0607a;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .hero-desc .notice {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 12px;
+    color: #c090a8;
+    font-weight: 300;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 0.5px solid rgba(255, 200, 220, 0.55);
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 4px 24px rgba(180, 80, 120, 0.08);
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #c06080;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after { content: ''; flex: 1; height: 0.5px; background: rgba(200, 100, 140, 0.25); }
+
+  .section-title { font-size: 1.1rem; font-weight: 700; color: #7a2040; margin-bottom: 0.4rem; }
+  .section-desc { font-size: 13.5px; color: #9a4060; font-weight: 300; line-height: 1.7; }
+
+  .info-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 1rem; }
+
+  .info-pill {
+    background: rgba(255,255,255,0.6);
+    border: 0.5px solid rgba(220, 140, 170, 0.35);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .info-pill .val { font-size: 1.15rem; font-weight: 700; color: #8a2a50; display: block; }
+  .info-pill .lbl { font-size: 11px; color: #b0607a; font-weight: 300; margin-top: 2px; display: block; }
+
+  .step-list { display: flex; flex-direction: column; gap: 14px; margin-top: 0.5rem; }
+  .step { display: flex; align-items: flex-start; gap: 12px; }
+
+  .step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(220, 100, 150, 0.15);
+    border: 0.5px solid rgba(200, 100, 140, 0.35);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: #b04060;
+    flex-shrink: 0; margin-top: 1px;
+  }
+
+  .step-text strong { display: block; font-size: 13.5px; font-weight: 500; color: #7a2040; margin-bottom: 2px; }
+  .step-text span { font-size: 12.5px; color: #a05070; font-weight: 300; line-height: 1.6; }
+
+  .reward-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 0.5rem; }
+
+  .reward-item {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,0.55);
+    border: 0.5px solid rgba(220, 150, 180, 0.3);
+    border-radius: 14px; padding: 12px 14px;
+  }
+
+  .reward-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+
+  .reward-icon.gold { background: rgba(255, 180, 210, 0.3); border: 0.5px solid rgba(220, 120, 160, 0.4); }
+  .reward-icon.silver { background: rgba(200, 230, 210, 0.35); border: 0.5px solid rgba(140, 190, 160, 0.4); }
+  .reward-icon.all { background: rgba(220, 240, 200, 0.4); border: 0.5px solid rgba(160, 210, 140, 0.4); }
+
+  .reward-info { flex: 1; }
+  .reward-info .tier { font-size: 12px; font-weight: 700; color: #c06080; margin-bottom: 2px; }
+  .reward-info .desc { font-size: 13px; color: #7a2040; font-weight: 500; }
+  .reward-info .cond { font-size: 11.5px; color: #a06080; font-weight: 300; margin-top: 2px; }
+  .reward-price { font-size: 14px; font-weight: 700; color: #8a2a50; white-space: nowrap; }
+
+  .footer {
+    text-align: center; margin-top: 2rem;
+    font-size: 12px; color: #c080a0; font-weight: 300;
+  }
+</style>
+
+<div class="page" id="page">
+  <div class="inner">
+
+    <div class="hero">
+      <div class="badge">🌸 2026 Spring Running Challenge</div>
+      <h1>봄 러닝<br>4주 챌린지</h1>
+      <div class="hero-desc">
+        F&amp;F 여러분들의 많은 참여와 관심 부탁드립니다.
+        <span class="notice">* 인원에 따라 상품과 챌린지 조정이 있을 수 있습니다.</span>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <div class="section-label">이벤트 개요</div>
+      <div class="section-title">4주 누적 거리 챌린지</div>
+      <div class="section-desc">순위 경쟁 없이 내 목표 거리를 달성하면 상품을 받는 방식이에요. 초보자도 부담 없이 즐길 수 있어요 🌷</div>
+      <div class="info-row">
+        <div class="info-pill"><span class="val">4주</span><span class="lbl">진행 기간</span></div>
+        <div class="info-pill"><span class="val">Strava</span><span class="lbl">인증 방법</span></div>
+        <div class="info-pill"><span class="val">Slack</span><span class="lbl">공유 채널</span></div>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <div class="section-label">참여 방법</div>
+      <div class="step-list">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <strong>Strava 앱 설치 & 클럽 가입</strong>
+            <span>총무가 개설한 회사 클럽에 참여 — 무료로 사용 가능해요</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <strong>달리고 자동 기록</strong>
+            <span>Strava 앱을 켜고 달리면 거리·시간이 자동 저장돼요</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <strong>Slack에 인증샷 공유</strong>
+            <span>Strava 기록 캡처를 채널에 올려서 함께 응원받아요 🎉</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text">
+            <strong>리더보드 자동 집계</strong>
+            <span>Strava 클럽 내 누적 거리 순위가 실시간으로 자동 업데이트돼요 — 별도 계산 불필요!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <div class="section-label">상품 구성</div>
+      <div class="reward-grid">
+
+        <div class="reward-item">
+          <div class="reward-icon gold">🌸</div>
+          <div class="reward-info">
+            <div class="tier">벚꽃 러너상</div>
+            <div class="desc">3만원 상당의 상품</div>
+            <div class="cond">4주 누적 40km 이상 · 3명</div>
+          </div>
+          <div class="reward-price">3만원 × 3명</div>
+        </div>
+
+        <div class="reward-item">
+          <div class="reward-icon silver">🍃</div>
+          <div class="reward-info">
+            <div class="tier">봄바람 러너상</div>
+            <div class="desc">2만원 상당의 상품</div>
+            <div class="cond">4주 누적 20km 이상 · 5명</div>
+          </div>
+          <div class="reward-price">2만원 × 5명</div>
+        </div>
+
+        <div class="reward-item">
+          <div class="reward-icon all">🌱</div>
+          <div class="reward-info">
+            <div class="tier">새싹 러너상</div>
+            <div class="desc">5천원 상당의 상품</div>
+            <div class="cond">1회라도 인증한 모든 참여자</div>
+          </div>
+          <div class="reward-price">5천원 × 전원</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer">함께 달리는 봄, 우리 모두 파이팅 🌸</div>
+
+  </div>
+</div>
+
+<script>
+  const petalColors = ['#f4a0c0','#f7b8cc','#e8809a','#ffc8d8','#d87090'];
+  const page = document.getElementById('page');
+  for(let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const size = Math.random() * 14 + 8;
+    p.style.cssText = `
+      width:${size}px; height:${size * 0.7}px;
+      background:${petalColors[Math.floor(Math.random()*petalColors.length)]};
+      left:${Math.random()*100}%;
+      top:${Math.random()*-20}%;
+      animation-duration:${Math.random()*10+8}s;
+      animation-delay:${Math.random()*8}s;
+    `;
+    page.appendChild(p);
+  }
+</script>
